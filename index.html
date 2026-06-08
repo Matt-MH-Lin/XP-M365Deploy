@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>祥圃集團智慧營運中心：M365 ✕ Copilot AI 落地實戰系統</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+:root {
+  --color-background-primary: #F4F6F8; /* 晨光溫暖灰綠背景 */
+  --color-background-secondary: #FFFFFF; /* 純淨透亮卡片白 */
+  --color-border-secondary: #CBD5E1; /* 灰白邊框 */
+  --color-border-tertiary: #E2E8F0;
+  --color-text-primary: #1E293B; /* 沉穩暗藍字 */
+  --color-text-secondary: #475569; /* 質感灰藍字 */
+  --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --border-radius-md: 8px;
+  --border-radius-lg: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background-color: var(--color-background-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  padding: 2rem 1rem;
+}
+.w { max-width: 1200px; margin: 0 auto; padding: 1rem 0; }
+.header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+.logo-title { display: flex; align-items: center; gap: 12px; }
+.logo-icon { width: 44px; height: 44px; background: linear-gradient(135deg, #10B981, #059669); color: white; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-size: 24px; box-shadow: 0 4px 12px rgba(16,185,129,0.2); }
+.header-text h1 { font-size: 20px; font-weight: 700; color: #064E3B; }
+.header-text p { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.header-badge { background: #E6F4EA; color: #137333; font-size: 11px; padding: 4px 12px; border-radius: 20px; font-weight: 600; border: 0.5px solid #A3E635; display: flex; align-items: center; gap: 6px; }
+
+/* 🌾 價值鏈藍圖 CSS 優化 */
+.chain { border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-lg); padding: 20px; margin-bottom: 2rem; background: var(--color-background-secondary); box-shadow: 0 8px 30px rgba(148,163,184,0.12); }
+.chain-title { font-size: 13px; font-weight: 700; color: #059669; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 6px; }
+.chain-flow { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding-top: 14px; padding-bottom: 6px; }
+.cn { flex: 1; min-width: 155px; padding: 14px 12px; border-radius: var(--border-radius-md); text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: transform 0.2s; }
+.cn:hover { transform: translateY(-2px); }
+.cn-ico { font-size: 24px; margin-bottom: 8px; display: block; }
+.cn-lbl { font-size: 12px; font-weight: 700; line-height: 1.45; }
+.cn-sub { font-size: 10px; line-height: 1.35; margin-top: 5px; opacity: 0.85; font-weight: 400; }
+.cn-arr { display: flex; align-items: center; padding: 0 8px; color: #94A3B8; font-size: 22px; flex-shrink: 0; align-self: center; font-weight: 300; }
+
+.cn1 { background: #F0F9FF; color: #0284C7; border: 0.5px solid #BAE6FD; }
+.cn2 { background: #ECFDF5; color: #059669; border: 0.5px solid #A7F3D0; }
+.cn3 { background: #FAF5FF; color: #7C3AED; border: 0.5px solid #E9D5FF; }
+.cn4 { background: #F0FDFA; color: #0D9488; border: 0.5px solid #CCFBF1; position: relative; }
+.cn5 { background: #FFF1F2; color: #E11D48; border: 0.5px solid #FFE4E6; }
+
+/* 🌟 徹底解決被 overflow-x 裁剪的實體標籤設計 */
+.future-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #0D9488;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap; /* 阻止文字被壓扁折行 */
+  box-shadow: 0 2px 6px rgba(13,148,136,0.3);
+  z-index: 10;
+}
+
+/* ═══ 導航 Tabs ═══ */
+.tabs { display: flex; gap: 8px; margin-bottom: 2rem; flex-wrap: wrap; }
+.tab { padding: 10px 18px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); font-size: 13px; cursor: pointer; background: var(--color-background-secondary); color: var(--color-text-secondary); transition: all .15s; display: flex; align-items: center; gap: 6px; font-weight: 500; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+.tab:hover:not(.a1):not(.a2):not(.a3):not(.a4) { background: #E2E8F0; color: var(--color-text-primary); }
+.a1 { background: #0284C7; border-color: #0284C7; color: #fff; box-shadow: 0 4px 12px rgba(2,132,199,0.25); }
+.a2 { background: #059669; border-color: #059669; color: #fff; box-shadow: 0 4px 12px rgba(5,150,105,0.25); }
+.a3 { background: #4F46E5; border-color: #4F46E5; color: #fff; box-shadow: 0 4px 12px rgba(79,70,229,0.25); }
+.a4 { background: #7C3AED; border-color: #7C3AED; color: #fff; box-shadow: 0 4px 12px rgba(124,58,237,0.25); }
+
+.panel { display: none; }
+.panel.on { display: block; animation: fadeIn 0.25s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ═══ 卡片樣式 ═══ */
+.cards { display: grid; gap: 18px; }
+.card { border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-lg); overflow: hidden; background: var(--color-background-secondary); transition: all 0.25s; box-shadow: 0 4px 15px rgba(148,163,184,0.06); }
+.card:hover { border-color: #94A3B8; box-shadow: 0 10px 25px rgba(148,163,184,0.12); }
+.card-head { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px 14px; }
+.acc { width: 5px; border-radius: 3px; flex-shrink: 0; align-self: stretch; min-height: 64px; }
+.acc1 { background: #0284C7; } .acc2 { background: #059669; } .acc3 { background: #4F46E5; } .acc4 { background: #7C3AED; }
+.hd { flex: 1; min-width: 0; }
+.title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; width: 100%; }
+.ctitle { font-size: 15.5px; font-weight: 700; color: var(--color-text-primary); line-height: 1.45; display: flex; align-items: center; gap: 6px; flex: 1; min-width: 250px; }
+.tags { display: flex; gap: 4px; flex-wrap: wrap; flex-shrink: 0; align-items: center; }
+.tag { font-size: 10px; padding: 2px 7px; border-radius: var(--border-radius-md); font-weight: 600; white-space: nowrap; }
+.tp { background: #E6F4EA; color: #137333; border: 0.5px solid #A3E635; } 
+.ts { background: #E8F0FE; color: #1A73E8; border: 0.5px solid #ADCCF9; }
+.tr { background: #FCE7F3; color: #9D174D; } .tf { background: #F0FDF4; color: #166534; }
+.tpp { background: #F3E8FF; color: #6B21A8; } .td { background: #FEF3C7; color: #92400E; }
+.tlaw { background: #FEE2E2; color: #991B1B; border: 0.5px solid #FECACA; } 
+.tsaas { background: #E6FFFA; color: #0D9488; border: 0.5px solid #5EEAD4; }
+.toffice { background: #FFF7ED; color: #C2410C; border: 0.5px solid #FED7AA; }
+
+.stage-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.stag { font-size: 10.5px; padding: 2px 8px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); color: var(--color-text-secondary); background: #F8FAFC; }
+.desc { font-size: 13px; color: #334155; line-height: 1.7; font-weight: 400; }
+
+/* ═══ 互動區域 ═══ */
+.card-bot { background: #F8FAFC; border-top: 0.5px solid var(--color-border-tertiary); padding: 14px 20px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; position: relative; }
+.bl { font-size: 10.5px; font-weight: 700; color: #64748B; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; }
+.bc { font-size: 12px; color: #1E40AF; line-height: 1.6; font-style: italic; background: #EFF6FF; padding: 8px 12px; border-radius: var(--border-radius-md); border-left: 3px solid #3B82F6; }
+.bb { font-size: 12px; color: var(--color-text-primary); line-height: 1.6; }
+.bb strong { font-weight: 700; color: #0F172A; }
+.num { font-size: 18px; font-weight: 700; margin-right: 3px; font-family: monospace; }
+.n1 { color: #0284C7; } .n2 { color: #059669; } .n3 { color: #4F46E5; } .n4 { color: #7C3AED; }
+
+.btn-reset { position: absolute; bottom: 12px; right: 20px; font-size: 10.5px; background: #FFFFFF; border: 0.5px solid #CBD5E1; color: var(--color-text-secondary); padding: 3px 8px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.15s; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.btn-reset:hover { background: #F1F5F9; color: var(--color-text-primary); border-color: #94A3B8; }
+.sim-output { display: none; padding: 10px 14px; border-radius: var(--border-radius-md); margin-top: 10px; font-size: 11.5px; line-height: 1.6; font-family: monospace; animation: fadeIn 0.2s ease-out; }
+.sim-output.active { display: block; }
+.out-copilot { background: #F0FDF4; border-left: 3px solid #10B981; color: #14532D; border: 0.5px solid #BBF7D0; }
+.out-action { background: #FAF5FF; border-left: 3px solid #7C3AED; color: #581C87; border: 0.5px solid #E9D5FF; }
+
+/* 模擬選項小標籤 */
+.opt-buttons { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.opt-btn { background: #FFFFFF; border: 0.5px solid var(--color-border-secondary); font-size: 11px; padding: 3px 8px; border-radius: 5px; cursor: pointer; color: var(--color-text-secondary); transition: all 0.15s; }
+.opt-btn:hover { border-color: #3B82F6; color: #3B82F6; }
+.opt-btn.active { background: #EFF6FF; border-color: #3B82F6; color: #1D4ED8; font-weight: 600; }
+
+@media(max-width:768px){ .card-bot { grid-template-columns: 1fr; padding-bottom: 45px; } .chain-flow { flex-wrap: nowrap; } body { padding: 1rem 0.5rem; } .btn-reset { bottom: 10px; right: 10px; } }
+</style>
+</head>
+<body>
+
+<div class="w">
+
+  <!-- 頂部高階戰略導航 -->
+  <div class="header-area">
+    <div class="logo-title">
+      <div class="logo-icon">
+        <i class="ti ti-leaf"></i>
+      </div>
+      <div class="header-text">
+        <h1>祥圃集團智慧營運中心 (IOC)</h1>
+        <p>M365 ✕ Copilot AI 農食鏈整合式協作駕駛艙 (2026年 營運就緒版)</p>
+      </div>
+    </div>
+    <div class="header-badge">
+      <span class="logo-icon" style="width:8px; height:8px; border-radius:50%; background:#10B981; margin:0; box-shadow:none;"></span>
+      永續農食 CIS 認證就緒
+    </div>
+  </div>
+
+  <!-- 🌾 祥圃實業：農場到餐桌垂直價值鏈 -->
+  <div class="chain">
+    <div class="chain-title"><i class="ti ti-chart-tree" aria-hidden="true"></i>祥圃集團「農業科技到頂級通路」垂直整合價值鏈藍圖</div>
+    <div class="chain-flow">
+      <div class="cn cn1">
+        <span class="cn-ico"><i class="ti ti-flask" aria-hidden="true"></i></span>
+        <div class="cn-lbl">動物營養與保健品</div>
+        <div class="cn-sub">特種精料進口代理<br>核心預拌生產銷售</div>
+      </div>
+      <div class="cn-arr">›</div>
+      <div class="cn cn2">
+        <span class="cn-ico"><i class="ti ti-home" aria-hidden="true"></i></span>
+        <div class="cn-lbl">示範與契作牧場</div>
+        <div class="cn-sub">新合興/東聯/官田等<br>科學養殖、FCR管控</div>
+      </div>
+      <div class="cn-arr" style="color:#0D9488">›</div>
+      
+      <!-- 🌟 將新願景藍圖做為卡片內實體 HTML 元素，根除被剪裁及折行問題 -->
+      <div class="cn cn4">
+        <div class="future-badge">新願景藍圖</div>
+        <span class="cn-ico" style="margin-top: 6px;"><i class="ti ti-scale" aria-hidden="true"></i></span>
+        <div class="cn-lbl">合作電宰示範廠 (BOT)</div>
+        <div class="cn-sub">導入歐美屠體分級制度<br>取代傳統活體拍賣</div>
+      </div>
+      
+      <div class="cn-arr">›</div>
+      <div class="cn cn3">
+        <span class="cn-ico"><i class="ti ti-meat" aria-hidden="true"></i></span>
+        <div class="cn-lbl">良作工場分切加工</div>
+        <div class="cn-sub">規格化低溫精細分切<br>煙燻火腿/肉鬆生產</div>
+      </div>
+      <div class="cn-arr">›</div>
+      <div class="cn cn5">
+        <span class="cn-ico"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i></span>
+        <div class="cn-lbl">究好豬頂級通路</div>
+        <div class="cn-sub">煙燻火腿、肉鬆、香腸<br>多通路產銷履歷溯源</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分頁控制 -->
+  <div class="tabs">
+    <button class="tab a1" onclick="sw('t1',this,'a1')"><i class="ti ti-messages" aria-hidden="true"></i> 1. Teams 核心會議流</button>
+    <button class="tab" onclick="sw('t2',this,'a2')"><i class="ti ti-app-window" aria-hidden="true"></i> 2. SharePoint 智慧知識庫</button>
+    <button class="tab" onclick="sw('t3',this,'a3')"><i class="ti ti-presentation-analytics" aria-hidden="true"></i> 3. Office 工具原生增效</button>
+    <button class="tab" onclick="sw('t4',this,'a4')"><i class="ti ti-cpu" aria-hidden="true"></i> 4. 究好雲自建微型 BPM</button>
+  </div>
+
+  <!-- ═══ 1. TEAMS 核心會議流 ════════════════════════════════ -->
+  <div id="t1" class="panel on"><div class="cards">
+
+    <div class="card">
+      <div class="card-head"><div class="acc acc1"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-presentation" style="color:#0284C7"></i>情境 A：集團處級 OGSM 進度追蹤會 × 核心接班機制健全化</div>
+          <div class="tags"><span class="tag tpp">人資處</span><span class="tag tp">戰略核心</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">集團營運總部</span><span class="stag">人才發展部 Anita</span><span class="stag">新合興/東聯/路竹等牧場經理人</span></div>
+        <div class="desc">人資處針對「關鍵職位人才發展與代理人機制補足率 95% 目標」之 OGSM 進行進度追蹤會。開會時啟動 Teams 智能轉錄，Copilot 自動將 Anita 與各事業部主管的口頭報告彙整，快速釐清各示範牧場及良作工場基層經理人的代理接班補足率，並自動派單至 Planner 給業務與財務等對應主管。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-message-code"></i> Copilot 轉錄與推理摘要</div>
+        <div class="bc">「人才發展部 Anita 報告指出，新合興與東聯牧場經理人接班梯隊已就位，當前中階經理代理人補足率達 88%，缺口集中在技術生產線。業務部主管及財務部主管同意於兩週內提報預算調配與接班名單。」</div>
+        <div class="sim-output out-action" id="out-1a"><strong>[Planner 自動指派任務]</strong><br>• <b>任務：</b>提報各區技術及業務代理梯隊名單（指派：業務部主管，期限：6/10）<br>• <b>任務：</b>試算 2026 H2 關鍵代理人培訓津貼預算結構（指派：財務部主管，期限：6/20）</div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 優化效益</div>
+        <div class="bb"><span class="num n1">95%</span>機制透明追蹤；避免牧場與生產端接班斷層；會議結論彙整工時由 <strong>2小時</strong> 縮短至 <strong>1分鐘</strong>。</div></div>
+        <button class="btn-reset" onclick="toggleSim('1a', this)"><i class="ti ti-player-play"></i> 模擬派單</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="acc acc1"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-refresh" style="color:#0284C7"></i>情境 B：良作工場 BU 營運雙週會 × 產能與訂單交期協調</div>
+          <div class="tags"><span class="tag tp">生產管理</span><span class="tag ts">銷售通路</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">良作工場</span><span class="stag">分切產線</span><span class="stag">煙燻火腿/肉鬆/香腸加工課</span></div>
+        <div class="desc">針對端午旺季豬肉加工品（煙燻火腿、肉鬆、香腸）供需進行跨部門營運會。當良作工場低溫分切線與加工線負荷率預估達 125% 時，生產與業務部門召開緊急會。Copilot 將產量缺口、加班排產方案、以及業務部需通知通路截單的事項自動轉為結構化待辦任務。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-message-code"></i> Copilot 轉錄與推理摘要</div>
+        <div class="bc">「為應對 125% 分切與加工超載，決議良作工場進行產線加班調度。業務部主管需通知所有 B2B 通路客戶，將端午節前煙燻火腿與香腸預約截單期提前至 5/20。」</div>
+        <div class="sim-output out-action" id="out-1b"><strong>[Planner 自動指派任務]</strong><br>• <b>任務：</b>良作工場低溫分切與加工產線排班調整（指派：生產部廠長 & 生管主管）<br>• <b>任務：</b>提前向 B2B 連鎖餐飲及超市發布截單通告（指派：業務部主管 & 商用業務同仁）</div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 優化效益</div>
+        <div class="bb">加班排班完整度 <strong>100% 結構化</strong>；生產部廠長與生管主管無縫對接；班次交接協調時間 <strong>縮短 65%</strong>。</div></div>
+        <button class="btn-reset" onclick="toggleSim('1b', this)"><i class="ti ti-player-play"></i> 模擬派單</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="acc acc1"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-device-mobile" style="color:#0284C7"></i>情境 C：業務外出客訪 × 究好豬 B2B 連鎖餐飲契作規格談判</div>
+          <div class="tags"><span class="tag ts">銷售</span><span class="tag td">品保技術</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">頂級連鎖餐飲</span><span class="stag">良作工場品研部 Howard</span><span class="stag">品保單位主管</span></div>
+        <div class="desc">業務人員在回程車上，使用手機 Teams 語音口述客訪重點：米其林星級餐廳採購總監洽談「究好豬大里肌」與「精品煙燻火腿」契作規格。Copilot 將語音自動整理成具備「技術規格要求、交期承諾、待打樣品項」的專業會議記錄，並秒級指派給良作工場後端團隊。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-message-code"></i> Copilot 轉錄與推理摘要</div>
+        <div class="bc">「客戶要求契作大里肌規格化切片 1.2 cm (允差±0.1cm)，冷鏈 4℃ 以下配送，並提供溯源履歷。承諾於 5/25 前寄送 10kg 首批打樣與良作工場檢驗報告數據包。」</div>
+        <div class="sim-output out-action" id="out-1c"><strong>[Planner 自動指派任務]</strong><br>• <b>任務：</b>良作工場大里肌 1.2cm 規格化打樣與快遞寄送（負責人：品研部主管 Howard）<br>• <b>任務：</b>提供對應批次究好豬產銷溯源履歷與出廠報告（負責人：品保單位主管）</div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 優化效益</div>
+        <div class="bb">技術規格打樣流轉效率 <strong>4天 縮至 2小時</strong>；大幅消除第一線業務與良作工場生產品研間的資訊落差。</div></div>
+        <button class="btn-reset" onclick="toggleSim('1c', this)"><i class="ti ti-player-play"></i> 模擬派單</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="acc acc1"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-flask-2" style="color:#0284C7"></i>情境 D：動保處月度產銷會 × 國外精料原廠代理業績承諾對齊</div>
+          <div class="tags"><span class="tag tp">原廠採購</span><span class="tag tf">SCM供應鏈</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">動保處</span><span class="stag">資深協理 Henry</span><span class="stag">SCM部 & 業務行銷同仁</span></div>
+        <div class="desc">盤點歐洲特種營養品與保健原料原廠年度代理業績承諾量（Commitment）達成率。Teams 會議中，Copilot 自動梳理銷售進度、新合興/東聯/柳營等牧場的保健品配方調整需求，會後 1 分鐘內彙整交辦事項，連動 Planner 派單給相關業務行銷與 SCM 同仁。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-message-code"></i> Copilot 轉錄與推理摘要</div>
+        <div class="bc">「Henry 指出原廠 Q2 保健精料 Commitment 目前達成率為 82% 微幅落後。業務行銷部同仁需於兩週內推出加值促銷方案，SCM 部同仁需緊盯 H2 進口關檢與報關文件申報進度。」</div>
+        <div class="sim-output out-action" id="out-1d"><strong>[Planner 自動指派任務]</strong><br>• <b>任務：</b>提報精料代理 Commitment 追蹤促銷戰術與配方加值推廣方案（負責人：業務行銷部同仁）<br>• <b>任務：</b>追蹤 Q2 特種原料海運期程與進口報關單據準備（負責人：SCM 部同仁）</div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 優化效益</div>
+        <div class="bb">原廠代理權存續風險 <strong>系統化主動控管</strong>；跨部門產銷平衡與精料原料庫存周轉率提升。</div></div>
+        <button class="btn-reset" onclick="toggleSim('1d', this)"><i class="ti ti-player-play"></i> 模擬派單</button>
+      </div>
+    </div>
+
+  </div></div>
+
+  <!-- ═══ 2. SHAREPOINT 智慧知識庫 ══════════════════════════════════ -->
+  <div id="t2" class="panel"><div class="cards">
+
+    <div class="card">
+      <div class="card-head"><div class="acc acc2"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-shield-check" style="color:#059669"></i>牧場飼養 SOP ✕ 停藥合規與官方「非追不可」申報索引庫</div>
+          <div class="tags"><span class="tag tp">生產合規</span><span class="tag tlaw">食品安全法規</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">新合興/東聯/柳營/官田牧場</span><span class="stag">良作工場</span><span class="stag">合作電宰示範廠 (BOT 屠體分級)</span></div>
+        <div class="desc">整合「新合興」、「東聯」、「官田」等牧場的核心飼養與藥殘管控 SOP、耳標管理規範，以及衛福部食安「非追不可」平台強制上傳之申報標準。Copilot 常駐於此知識庫，可即時提供各契作場與分切廠合規依據，並為和縣府合作 BOT 案中引進歐美**「屠體分級制度」**、取代活體拍賣的先進電宰示範廠提供高標準溯源基石。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-sparkles" style="color:#059669"></i> 知識庫智能檢索模擬</div>
+        <div class="bc">「查詢官田牧場 [耳標號 TW-2026-085] 之用藥與停藥狀態，並條列出該批號生豬出場時，在衛福部『非追不可』系統中必須強制填報的欄位項目。」</div>
+        <div class="sim-output out-copilot" id="out-2a"><strong>[SharePoint 知識庫 Agent 回應]</strong><br>官田牧場耳標號 TW-2026-085 於 5/12 使用泰妙素，停藥期 5 天，於 5/17 屆滿，符合屠宰合規。依衛福部非追不可新規，此批出場生豬在「究好供應鏈溯源平台」需連帶申報：①來源契作場統編（官田牧場）、②生豬追溯碼（耳標號）、③收貨對象（合作電宰示範廠 BOT）及④動物用藥殘留抽檢合格報告。</div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 核心效益</div>
+        <div class="bb">官方稽查藥殘風險 <strong>零容忍合規</strong>；申報合規欄位預審天數從 <strong>數天 縮至 即時</strong>；BOT 示範廠與良作工場之「屠體分級」合規溯源全面數位化。</div></div>
+        <button class="btn-reset" onclick="toggleSim('2a', this)"><i class="ti ti-search"></i> 執行檢索</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="acc acc2"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-flask" style="color:#059669"></i>動物營養與特種精料規格 ✕ 原廠與競品分析庫</div>
+          <div class="tags"><span class="tag ts">通路行銷</span><span class="tag td">技術研發</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">動保原料事業部</span><span class="stag">新合興/東聯/路竹契作牧場</span><span class="stag">B2B客戶服務</span></div>
+        <div class="desc">儲存歐美特種預混料、保健成分分析與國內生豬飼養試驗數據，技術處同仁與業務代表可透過 Copilot Chat 即時獲取極具說服力的技術回覆，避免因為技術資訊不對稱而流失原廠代理優勢或客戶信任。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-sparkles" style="color:#059669"></i> 知識庫智能檢索模擬</div>
+        <div class="bc">「新合興牧場詢問我們新代理進口的防下痢精料與國外競品對照活性差異，以及在預拌生產時的耐熱規格，請整理成表格。」</div>
+        <div class="sim-output out-copilot" id="out-2b"><strong>[SharePoint 知識庫 Agent 回應]</strong><br>已為您提取荷蘭原廠 COA 文件：該預混料含專利三聯耐溫活性益生菌，在 85℃ 飼料製粒製程中存活率達 92%，相較競品高出 15%。試驗證實可使離乳仔豬日增重平均提升 450g，顯著改善牧場料肉比（FCR）。</div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 核心效益</div>
+        <div class="bb">技術答詢與規格核對速度 <strong>大幅提升 70%</strong>；非技術背景業務同仁的技術提案說服力顯著增強。</div></div>
+        <button class="btn-reset" onclick="toggleSim('2b', this)"><i class="ti ti-search"></i> 執行檢索</button>
+      </div>
+    </div>
+
+  </div></div>
+
+  <!-- ═══ 3. OFFICE 工具原生增效 ══════════════════════════════════ -->
+  <div id="t3" class="panel"><div class="cards">
+
+    <div class="card">
+      <div class="card-head"><div class="acc acc3"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-brand-office" style="color:#4F46E5"></i>Outlook + Copilot：多情境智能郵件助理 ✕ 供應商、消費者及關檢協調</div>
+          <div class="tags"><span class="tag ts">銷售通路</span><span class="tag tp">原廠採購</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">動保處貿易課</span><span class="stag">良作工場客服部</span><span class="stag">消費者服務</span></div>
+        <div class="desc">Copilot AI 深度內嵌於 Outlook 中。除了能一鍵摘要「究好豬低溫冷鏈交貨異常」的跨部門緊急會議外，更精準支援以下三個高頻商務情境：<br>
+        <strong>情境 1（原廠品規與進口報單變更）：</strong> 解讀歐洲供應商發來的特種保健品規格變更（Specification）或海關進口報單（Pre-Alert）通知信，5秒內自動解讀複雜條款，並起草英文回信。<br>
+        <strong>情境 2（消費者諮詢與溯源客訴）：</strong> 消費者詢問於門市 or 電商購買之究好豬煙燻火腿包裝條碼，或詢問肉品顏色問題。Copilot 自動串接良作工場 HACCP 與產銷履歷數據，起草溫和專業、兼顧衛教與品牌溫度的回信。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-mail-fast"></i> Outlook Copilot 模擬演練</div>
+        <div class="bc">「起草一封給荷蘭供應商的英文電子郵件，確認其預購特種精料之活性活性指標符合台灣最新飼料添加物法規，並請 SCM 同仁跟進海關 Pre-Alert 文件準備。」</div>
+        <div class="sim-output out-copilot" id="out-3a"><strong>[Outlook Copilot 郵件草稿]</strong><br>"Dear DSM Team, Thank you for the Pre-Alert and the updated Specification for Vitamin batch #2026-V1. Our technical compliance team has verified that the adjusted activity levels strictly align with Taiwan's Ministry of Agriculture standards. Our SCM department will proceed with the customs import declaration based on these documents. Regards..."</div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 核心效益</div>
+        <div class="bb">跨國多語系品規溝通工時 <strong>降低 70%</strong>；消費者產品諮詢與溯源客訴回應時間由 <strong>2天 縮至 10分鐘</strong>；行事曆交集定位更快速。</div></div>
+        <button class="btn-reset" onclick="toggleSim('3a', this)"><i class="ti ti-wand"></i> 生成草稿</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="acc acc3"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-file-spreadsheet" style="color:#4F46E5"></i>Excel + Copilot：多維度數據分析 ✕ 預算經營實績與 B2C 會員回購趨勢</div>
+          <div class="tags"><span class="tag tf">財務控管</span><span class="tag ts">銷售營運</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">動保處財務管理</span><span class="stag">良作工場觀光工廠</span><span class="stag">新合興/東聯/官田等牧場</span></div>
+        <div class="desc">免去手寫複雜 <code>SUMIFS</code> 或樞紐。透過白話文控制 Excel 進行以下四大營運數據分析：<br>
+        ① <strong>大埤（新合興）/東聯/官田牧場料肉比（FCR）異常值篩選</strong>；② <strong>動保處 Q1 預算與實際（Budget vs. Actual）費用差異比對</strong>（如特種精料進口費用、倉儲運能等偏差分析）；③ <strong>良作工場觀光工廠 B2C 會員重複購買率與核心豬肉加工品（煙燻火腿、肉鬆、香腸）消費週期預測模型</strong>。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-database-search"></i> Excel 自然語言分析模擬</div>
+        <div class="bc">「比對動保處 Q1 特種精料進口費用與物流預算表，高亮找出實際支出與預算偏差超過 10% 的項目，並分析良作工場 Q1 會員香腸產品的重複購買週期。」</div>
+        <div class="sim-output out-copilot" id="out-3b"><strong>[Excel Copilot 分析洞察]</strong><br>• 預算實績對比：Q1 特種精料進口實際費用較預算節省 6%；而物流併櫃優化使運能費用與預算相比產生了 12% 的顯著正向偏差（高亮為綠色）。<br>• 會員數據回購率：良作工場 B2C 會員系統顯示「究好豬香腸」重複購買率達 68% 最高，平均回購週期為 24 天，主力客群為家庭主婦（占比 72%）。</div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 核心效益</div>
+        <div class="bb">營運與預算實績差異分析時間自 <strong>2天 縮至 半天</strong>；業務與主管能以極低門檻、白話文控制獲得多維度數據清洗與決策圖表。</div></div>
+        <button class="btn-reset" onclick="toggleSim('3b', this)"><i class="ti ti-chart-bar"></i> 執行數據分析</button>
+      </div>
+    </div>
+
+    <!-- 💡 新增 PPT ✕ Copilot 簡報生成應用 -->
+    <div class="card">
+      <div class="card-head"><div class="acc acc3"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-brand-zoom" style="color:#4F46E5"></i>PowerPoint + Copilot：頂級「究好豬」B2B 通路開發 ✕ 屠體分級戰略簡報一鍵生成</div>
+          <div class="tags"><span class="tag toffice">簡報大師</span><span class="tag ts">戰略開發</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">良作工場通路部</span><span class="stag">電宰合作專案組</span><span class="stag">B2B 連鎖餐飲 Pitch 提案</span></div>
+        <div class="desc">在農業和食品企業中，業務極常需要向各大通路（如高檔超市、連鎖餐飲）進行新合約與新概念 Pitch。Copilot 能直接讀取 SharePoint 中關於「合作電宰示範廠 BOT 案」之政策大綱，以及良作工場的 COA 驗收數據，自動套用祥圃明亮的晨光綠 CIS 範本，秒級生成具備高度商業說服力的精緻簡報，並主動於備忘錄寫好上台講稿。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-sparkles"></i> PPT Copilot 智慧排版與演講稿模擬</div>
+        <div class="bc">「讀取 /良作工場BOT電宰分級戰略.docx，一鍵生成一份 4 頁的王品通路契作提案簡報。要求主打『屠體分級制度』對肉品均勻度與溯源履歷的核心優勢。」</div>
+        <div class="sim-output out-copilot" id="out-3c"><strong>[PowerPoint Copilot 生成投影片大綱]</strong><br>
+        • <b>Slide 1 [封面]：</b> 祥圃「究好豬」✕ 王品：農食價值鏈與品質共創方案 (晨光綠現代簡約高對比視覺)<br>
+        • <b>Slide 2 [痛點]：</b> 告別傳統活體拍賣——引進「歐美屠體分級制度」如何解決餐飲業規格不均痛點 (自動尋配天平圖示與分級圓餅圖)<br>
+        • <b>Slide 3 [核心]：</b> 新合興/官田契作牧場 → 電宰示範廠 → 良作工場：全鏈溯源履歷實證 (自動生成流程圖)<br>
+        • <b>Slide 4 [商機]：</b> 全程 0~4℃ 冷鏈配送、煙燻火腿與香腸品項穩定供應契作試算。<br>
+        • <b>[演講備忘講稿]：</b> 已於投影片備忘錄中自動寫好，包含：「各位夥伴，今天我們合作的 BOT 電宰廠能透過屠體分級取代活體拍賣，確保您收到的每一片里肌均為最完美的 1.2cm 規格...」</div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 核心效益</div>
+        <div class="bb">提案簡報製作時間由 <strong>1天 縮至 10分鐘</strong>；100% 確保祥圃與究好豬品牌 CIS 規範與風格一致；大幅提高 B2B 通路提案成交率。</div></div>
+        <button class="btn-reset" onclick="toggleSim('3c', this)"><i class="ti ti-presentation"></i> 模擬生成簡報</button>
+      </div>
+    </div>
+
+  </div></div>
+
+  <!-- ═══ 4. 究好雲自建微型 BPM 工作流 ════════════════════════════════ -->
+  <div id="t4" class="panel"><div class="cards">
+
+    <div class="card">
+      <div class="card-head"><div class="acc acc4"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-cloud-computing" style="color:#7C3AED"></i>食安「非追不可」官方申報自動化工作流 ✕ 究好供應鏈溯源平台（究好雲 SaaS 藍圖）</div>
+          <div class="tags"><span class="tag tlaw">官方合規</span><span class="tag tsaas">SaaS藍圖</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">良作工場分切加工</span><span class="stag">動保處 SCM 供應鏈管理部</span><span class="stag">營運總部智慧營運中心</span></div>
+        <div class="desc">衛福部強制要求肉品與食品加工業上傳進銷存數據至「非追不可」平台。智慧營運中心使用 Power Platform + Copilot Studio 自建自動化工作流。系統自動抽取良作工場低溫分切、煙燻火腿/香腸批次、進銷項數據，由 Copilot Agent 進行合規預審與欄位補正，並透過 API 與官方自動對接上傳。同時，此數據同步沉澱至集團「究好供應鏈溯源平台」，做為轉型「究好雲」對外提供 SaaS 服務的核心大數據基礎。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-cpu-charge"></i> Copilot AI 介入點與流程智控</div>
+        <div class="bc">「檢查本週良作工場出貨至各通路之批次產銷日誌，依據非追不可新規進行合規預審，自動標記漏填的加工批號，產出 XML 上傳檔案，並同步至究好雲溯源資料庫。」</div>
+        <div class="sim-output out-action" id="out-4a"><strong>[究好雲 BPM 引擎動態路由]</strong><br>• 狀態：已掃描本週 142 筆契作牧場生豬出場與良作工場分切加工批次數據。<br>• AI 預審攔截：發現 2 筆銷往連鎖超市的究好豬五花肉批次漏填「冷鏈車出廠溫度感測單號」。<br>• 自動化處理：Copilot 自動向冷鏈物流系統撈取數據並自動補齊補正，產出完全符合衛福部非追不可標準格式之 XML 申報檔，同步發送 API 上傳；資料已同步更新至「究好雲溯源平台大數據庫」，合規備查軌跡 100% 完整。</div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 核心效益</div>
+        <div class="bb"><strong>【手動登打→AI自動預審API上傳】</strong>；杜絕漏報遭受食安處罰風險；免除人工重複建檔時間，直接為<strong>「究好雲」SaaS 生態圈</strong>沉澱最核心、乾淨的底層溯源數據源。</div></div>
+        <button class="btn-reset" onclick="toggleSim('4a', this)"><i class="ti ti-cloud-upload"></i> 觸發智能申報與同步</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="acc acc4"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-cpu" style="color:#7C3AED"></i>動物營養特種配方變更 ✕ 牧場生物安全防護智慧簽呈系統</div>
+          <div class="tags"><span class="tag tp">技術研發</span><span class="tag tlaw">安全法規</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">動保研發處</span><span class="stag">新合興/東聯/路竹契作牧場</span><span class="stag">動保處 SCM 部的 Teams 頻道</span></div>
+        <div class="desc">當研發人員因應原廠精料供貨變更或配方升級提出變更時，Copilot Studio 智慧引擎會自動跨系統查核最新「飼料添加物管理標準」（如限制微量元素銅/鋅劑量）。若有超標風險，自動攔截工作流，並主動推送預警至**動保處 SCM 部的 Teams 頻道**進行主管特審，合規件則一鍵秒級放行。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-cpu-charge"></i> Copilot AI 介入點與流程智控</div>
+        <div class="bc">「偵測到研發部提交之 Q2 肥育豬特種配方變更簽呈。微量元素鋅添加劑劑量接近最新法規臨界值，啟動高風險合規警報路由。」</div>
+        <div class="sim-output out-action" id="out-4b"><strong>[動保處 SCM 部 Teams 頻道主動推播]</strong><br>🚨 <b>【高合規風險配方變更攔截警報】</b><br>• 提案項目：XP-F309 肥育豬特拌保健品配方調整<br>• 攔截原因：微量元素鋅添加劑量經 AI 比對最新法規，已達法規上限之 98.5%。現已自動凍結後台 ERP 更新，流程已強制重定向派發至「動保處技術處總監與 SCM 部主管」之 Teams 特審工作匣。</div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 核心效益</div>
+        <div class="bb">無須 IT 耗時數月開發。智慧營運中心 <strong>2週內自建低程式碼 BPM</strong>；配方合規審核效率由 <strong>5.5天 縮至 當天即時流轉</strong>；完全防範法規漏洞。</div></div>
+        <button class="btn-reset" onclick="toggleSim('4b', this)"><i class="ti ti-git-pull-request"></i> 觸發簽呈預審</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="acc acc4"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-truck-delivery" style="color:#7C3AED"></i>通路肉品與精料庫存 ✕ 自適應出貨優先序 ✕ 原廠與特規特定部位肉請採系統</div>
+          <div class="tags"><span class="tag ts">銷售調度</span><span class="tag tp">原廠採購</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">良作工場加工倉儲</span><span class="stag">新合興/官田牧場生豬出欄</span><span class="stag">旭圃採購單位主管</span></div>
+        <div class="desc">以 Power Apps 建立跨通路肉品庫存與精料資產看板。Copilot 每日動態分析各通路契作單。若庫存充裕，自動核發取貨條碼給新合興或路竹等牧場；當庫存低於水位或面臨大額特定部位生鮮肉品（如究好豬梅花肉 500kg）缺口時，AI 會自動比對新合興及官田牧場生豬出欄期，推薦最佳生豬調度，並於 **旭圃採購單位主管** 的 Outlook 中自動擬妥原廠英文請購或內部詢價郵件草稿。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-cpu-charge"></i> Copilot AI 介入點與流程智控</div>
+        <div class="bc">「請選擇模擬情境以測試 AI 與 Power Automate 串接 Dataverse 庫存之智慧分流與採購下單流程。」</div>
+        <div class="opt-buttons">
+          <button class="opt-btn" onclick="selectCase9Opt('feed', this)">申請 A：精料保健品領用 (新合興牧場)</button>
+          <button class="opt-btn" onclick="selectCase9Opt('import', this)">申請 B：特規原料採購 (旭圃採購單位主管)</button>
+          <button class="opt-btn" onclick="selectCase9Opt('meat', this)">申請 C：特定部位肉短缺 (究好豬梅花肉 500kg)</button>
+        </div>
+        <div class="sim-output out-action" id="out-4c" style="margin-top:12px;"><strong>[究好雲 BPM 庫存分流判定中...]</strong></div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 核心效益</div>
+        <div class="bb">生鮮特定部位肉廢棄與缺貨率雙降 <strong>30%</strong>；牧場請購、肉品缺貨調度與詢價流轉時間自 <strong>36小時 縮短至 1.5小時（快 24 倍）</strong>。</div></div>
+        <button class="btn-reset" onclick="resetCase9(this)"><i class="ti ti-arrow-back-up"></i> 重置模擬</button>
+      </div>
+    </div>
+
+    <!-- 💡 後勤行政/庶務請採驗智慧工作流 (同仁體驗最直觀) -->
+    <div class="card">
+      <div class="card-head"><div class="acc acc4"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-clipboard-check" style="color:#7C3AED"></i>情境 E：辦公室後勤行政 ✕ 庶務請採驗智慧工作流</div>
+          <div class="tags"><span class="tag toffice">辦公室庶務</span><span class="tag tf">財務核銷</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">良作工場行政部</span><span class="stag">總部後勤管理</span><span class="stag">全集團辦公室同仁</span></div>
+        <div class="desc">為了解決日常繁瑣的辦公庶務（如良作工場文宣摺頁印製、辦公碳粉紙張、行政設備更換等）請採與核銷痛點，同仁只需透過 Microsoft Forms 提交申請。Copilot 自動對比年度處級預算與供應商歷史報價，通過後自動發送驗收通知；收貨後同仁手機拍照發票，Copilot 自動解析明細並完成核銷與財務沖帳，無須人工繁雜核對。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-cpu-charge"></i> Copilot AI 介入點與流程智控</div>
+        <div class="bc">「請選擇模擬情境以測試後勤庶務之自動化流程。」</div>
+        <div class="opt-buttons">
+          <button class="opt-btn" onclick="selectCase10Opt('procure', this)">申請 A：印製良作工場導覽宣傳摺頁 2000 份</button>
+          <button class="opt-btn" onclick="selectCase10Opt('invoice', this)">步驟 B：一鍵發票拍照驗收核銷與沖帳</button>
+        </div>
+        <div class="sim-output out-action" id="out-4d" style="margin-top:12px;"><strong>[行政後勤 BPM 引擎待命中...]</strong></div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 核心效益</div>
+        <div class="bb">同仁免除重複登打填單，滿意度 <strong>提升 90%</strong>；採購核銷流轉工時由 <strong>3天 縮短至 5分鐘</strong>；100% 確保預算合規無超支。</div></div>
+        <button class="btn-reset" onclick="resetCase10(this)"><i class="ti ti-arrow-back-up"></i> 重置模擬</button>
+      </div>
+    </div>
+
+    <!-- 💡 新增 11. B2B 智慧客情紀錄平台 (微型 CRM) ✕ 自動化週報生成 -->
+    <div class="card">
+      <div class="card-head"><div class="acc acc4"></div><div class="hd">
+        <div class="title-row">
+          <div class="ctitle"><i class="ti ti-users-group" style="color:#7C3AED"></i>情境 F：B2B 智慧客情紀錄平台 (微型 CRM) ✕ 行動式自動化週報系統</div>
+          <div class="tags"><span class="tag tsaas">SaaS藍圖</span><span class="tag ts">業務管理</span></div>
+        </div>
+        <div class="stage-tags"><span class="stag">動保處業務組</span><span class="stag">良作工場商用通路部</span><span class="stag">全集團 B 端業務同仁</span></div>
+        <div class="desc">業務代表在外拜訪牧場及大型餐飲客戶，傳統上必須在週末花數小時撰寫繁複且易漏記的「客情週報」。M365 + Copilot AI 是建置祥圃專屬「智慧客情紀錄平台」的完美解決方案。同仁拜訪完客戶，在車上直接用語音或文字向 Teams 中的 Copilot 輸入，AI 即自動完成語意萃取並寫入 SharePoint List 轉化成微型 CRM 歷程，並在週五下班前一鍵彙整成高階主管週報。</div>
+      </div></div>
+      <div class="card-bot">
+        <div><div class="bl"><i class="ti ti-cpu-charge"></i> Copilot AI 語意萃取與 CRM 自動化</div>
+        <div class="bc">「請選擇模擬情境以測試 B2B 智慧客情錄入與週報產出。」</div>
+        <div class="opt-buttons">
+          <button class="opt-btn" onclick="selectCase11Opt('visit_a', this)">客情錄入 A：拜訪連鎖餐飲採購 (究好豬肉品開發)</button>
+          <button class="opt-btn" onclick="selectCase11Opt('visit_b', this)">客情錄入 B：拜訪官田牧場 (特種精料營養方案)</button>
+          <button class="opt-btn" onclick="selectCase11Opt('weekly_report', this)">週五下班前：一鍵自動生成處級業務週報</button>
+        </div>
+        <div class="sim-output out-action" id="out-4e" style="margin-top:12px;"><strong>[微型 CRM 語意引擎待命中...]</strong></div></div>
+        <div><div class="bl"><i class="ti ti-trending-up"></i> 核心效益</div>
+        <div class="bb">完全 <strong>取代繁瑣週報</strong>，業務滿意度提升；客戶歷程 <strong>100% 雲端結構化沉澱</strong>；主管可在 Teams 隨時提問獲得單一客戶之最新跟進狀況。</div></div>
+        <button class="btn-reset" onclick="resetCase11(this)"><i class="ti ti-arrow-back-up"></i> 重置模擬</button>
+      </div>
+    </div>
+
+  </div></div>
+
+</div>
+
+<script>
+// Tab 切換邏輯
+function sw(id, btn, ac) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t => ['a1','a2','a3','a4'].forEach(c => t.classList.remove(c)));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add(ac);
+}
+
+// 互動模擬器控制邏輯（支援動態展示與完美重置機制）
+function toggleSim(id, btn) {
+  const outputBox = document.getElementById('out-' + id);
+  if (!outputBox) return;
+  
+  if (outputBox.classList.contains('active')) {
+    // 重置還原狀態
+    outputBox.classList.remove('active');
+    btn.innerHTML = btn.innerHTML.includes('檢索') ? '<i class="ti ti-search"></i> 執行檢索' : 
+                    btn.innerHTML.includes('草稿') ? '<i class="ti ti-wand"></i> 生成草稿' :
+                    btn.innerHTML.includes('簡報') ? '<i class="ti ti-presentation"></i> 模擬生成簡報' :
+                    btn.innerHTML.includes('數據') ? '<i class="ti ti-chart-bar"></i> 執行數據分析' :
+                    btn.innerHTML.includes('申報') ? '<i class="ti ti-cloud-upload"></i> 觸發智能申報與同步' :
+                    btn.innerHTML.includes('簽呈') ? '<i class="ti ti-git-pull-request"></i> 觸發簽呈預審' :
+                                                      '<i class="ti ti-player-play"></i> 模擬派單';
+    btn.style.background = '#FFFFFF';
+    btn.style.color = 'var(--color-text-secondary)';
+    btn.style.borderColor = 'var(--color-border-secondary)';
+  } else {
+    // 激活模擬展示
+    outputBox.classList.add('active');
+    btn.innerHTML = '<i class="ti ti-refresh-alert"></i> 一鍵重置';
+    btn.style.background = '#EF4444';
+    btn.style.color = '#FFF';
+    btn.style.borderColor = '#EF4444';
+  }
+}
+
+// 案例 9 專屬多選項模擬
+function selectCase9Opt(optType, btn) {
+  const outputBox = document.getElementById('out-4c');
+  outputBox.classList.add('active');
+  
+  // 移除同組按鈕 active 樣式
+  btn.parentNode.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  if (optType === 'feed') {
+    outputBox.innerHTML = `<strong>[精料資產調度分流]</strong><br>
+    • <b>Forms請購：</b> 新合興牧場申請領用「乳豬專用預拌保健料 10 包」<br>
+    • <b>後台比對 (Dataverse)：</b> 查核新合興場內及鄰近官田契作場庫存：有現貨 35 包。<br>
+    • <b>AI 智慧判斷：</b> 金額小於牧場主管自簽上限，且庫存充沛。自動同意核撥，向新合興場長 Teams 發送取貨序號。`;
+  } else if (optType === 'import') {
+    outputBox.innerHTML = `<strong>[國外原廠特定精料進口流程]</strong><br>
+    • <b>Forms請購：</b> 旭圃採購單位主管申請進口「德國特種動物營養精料添加劑 20 桶」<br>
+    • <b>後台比對 (Dataverse)：</b> 目前國內總倉庫存為 0。<br>
+    • <b>AI 智慧判斷：</b> 超出牧場主管授權。自動在 Teams 遞送高額採購核決審批卡給動保處協理；同時 Copilot 自動於 Outlook 撰擬好給德國供應商之英文請購詢價郵件草稿，旭圃採購主管開箱即可一鍵寄出。`;
+  } else if (optType === 'meat') {
+    outputBox.innerHTML = `<strong>[特定部位肉短缺 (究好豬梅花肉 500kg) 智慧調度]</strong><br>
+    • <b>通路緊急請購：</b> 業務提交「王品餐飲連鎖特定門市緊急追加究好豬梅花肉 500kg」<br>
+    • <b>後台比對 (Dataverse)：</b> 良作工場加工庫存僅 150kg，存在 350kg 缺口。<br>
+    • <b>AI 智慧判斷與調度：</b> Copilot 自動對比契作牧場出欄排程，發現「新合興牧場」與「官田牧場」本週有生豬出欄。自動建議調度生豬提前送至『合作電宰示範廠 BOT』進行分級，並於良作工場開闢特定低溫分切排班；同時自動撰擬妥物流調配與客戶協商郵件。`;
+  }
+}
+
+function resetCase9(btn) {
+  const outputBox = document.getElementById('out-4c');
+  outputBox.classList.remove('active');
+  outputBox.innerHTML = `<strong>[究好雲 BPM 庫存分流判定中...]</strong>`;
+  btn.parentNode.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+}
+
+// 案例 10 專屬多選項模擬
+function selectCase10Opt(optType, btn) {
+  const outputBox = document.getElementById('out-4d');
+  outputBox.classList.add('active');
+  
+  // 移除同組按鈕 active 樣式
+  btn.parentNode.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  if (optType === 'procure') {
+    outputBox.innerHTML = `<strong>[後勤庶務採購：印製宣傳摺頁]</strong><br>
+    • <b>Forms申請：</b> 良作工場導覽課同仁申請印製「觀光工廠導覽宣傳摺頁 2,000 份」<br>
+    • <b>預算與比價檢核：</b> Copilot 自動檢核「良作工場推廣預算」，顯示尚有餘裕；並自動從 SharePoint 廠商資料庫提取三家常規合作印刷廠，進行線上規格與報價自動比對，向主管推薦最優 C/P 值廠商。<br>
+    • <b>AI 自動送簽：</b> 自動於 Teams 生成採購送簽卡，核准後自動發送訂單給廠商，並生成電子驗收單待命。`;
+  } else if (optType === 'invoice') {
+    outputBox.innerHTML = `<strong>[發票拍照：智慧驗收與核銷沖帳]</strong><br>
+    • <b>驗收動作：</b> 宣傳摺頁到貨。行政同仁使用 Teams 手機相機拍攝三聯式發票。<br>
+    • <b>OCR & 語意解析：</b> Copilot 自動解析發票上的統編（祥圃實業）、品名（導覽摺頁 2,000份）、總金額（NT$ 18,000）與未稅金額。<br>
+    • <b>AI 自動核銷：</b> 自動與系統內「良作工場導覽摺頁驗收單」勾稽比對。核對 100% 無誤，自動過帳至 ERP 財務模組完成核銷與沖帳，全程僅需同仁確認 1秒，免除繁瑣登打。`;
+  }
+}
+
+function resetCase10(btn) {
+  const outputBox = document.getElementById('out-4d');
+  outputBox.classList.remove('active');
+  outputBox.innerHTML = `<strong>[行政後勤 BPM 引擎待命中...]</strong>`;
+  btn.parentNode.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+}
+
+// 案例 11 專屬多選項模擬 (CRM + 自動週報)
+function selectCase11Opt(optType, btn) {
+  const outputBox = document.getElementById('out-4e');
+  outputBox.classList.add('active');
+  
+  // 移除同組按鈕 active 樣式
+  btn.parentNode.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  if (optType === 'visit_a') {
+    outputBox.innerHTML = `<strong>[B2B 客情錄入：肉品通路訪談紀錄]</strong><br>
+    • <b>業務口頭 or 文字回報：</b> 「今天客訪了王品採購經理，對方對良作工場的大里肌 1.2cm 規格滿意，但提出希望下季度煙燻火腿合約能多 3% 回饋，下週三需提供調整報價。」<br>
+    • <b>Copilot 語意萃取與 CRM 自動化歸檔：</b><br>
+       - <b>客戶對象：</b> 王品餐飲集團 (通路客戶)<br>
+       - <b>核心品項：</b> 究好豬大里肌、煙燻火腿<br>
+       - <b>客情動態：</b> 1.2cm大里肌規格滿意；提出煙燻火腿折讓需求。<br>
+       - <b>行動代辦 (自動建於 Planner)：</b> 下週三前提供新版煙燻火腿報價。`;
+  } else if (optType === 'visit_b') {
+    outputBox.innerHTML = `<strong>[B2B 客情錄入：牧場精料技術支援]</strong><br>
+    • <b>業務口頭 or 文字回報：</b> 「今天和官田牧場獸醫對齊了 XP-N102 的新試驗。他們反映加入新配方後仔豬拉稀現象顯著改善，希望下個月能增訂 30 包，並要我們提供活性耐溫數據以便報告老闆。」<br>
+    • <b>Copilot 語意萃取與 CRM 自動化歸檔：</b><br>
+       - <b>客戶對象：</b> 官田牧場 (契作牧場)<br>
+       - <b>核心品項：</b> 幼豬特拌料 XP-N102<br>
+       - <b>客情動態：</b> 試驗反饋極佳 (仔豬腹瀉率下降)；下月有 30 包增訂需求。<br>
+       - <b>行動代辦 (自動建於 Planner)：</b> 提供益生菌耐溫與活性 COA 數據報告。`;
+  } else if (optType === 'weekly_report') {
+    outputBox.innerHTML = `<strong>[週五下午 16:30 處級週報自動一鍵生成]</strong><br>
+    • <b>Copilot 自動調用 SharePoint List (本週客情數據庫) 彙整：</b><br>
+    <div style="background:#FFF; border:0.5px solid #CBD5E1; padding:8px; border-radius:4px; margin-top:5px; color:#1E293B">
+      <b>【動保與肉品通路本週客情與銷售機會週報】</b><br>
+      1. <b>通路契作進度：</b> 成功跟進王品集團，大里肌 1.2cm 規格打樣獲採購經理高度認可；目前正針對煙燻火腿讓利進行 H2 合約協商，預計於下週三前完成調整並提供報價。<br>
+      2. <b>牧場與技術進度：</b> 官田牧場反饋幼豬特拌料 XP-N102 試驗效果顯著，預計下月追加增訂 30 包，相關益生菌耐溫活性報告將於下週由技術組提供跟進。<br>
+      3. <b>待核決行動：</b> 建議業務與 SCM 同仁提前對齊下半年煙燻火腿及特規梅花肉之產能與庫存。
+    </div>`;
+  }
+}
+
+function resetCase11(btn) {
+  const outputBox = document.getElementById('out-4e');
+  outputBox.classList.remove('active');
+  outputBox.innerHTML = `<strong>[微型 CRM 語意引擎待命中...]</strong>`;
+  btn.parentNode.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+}
+</script>
+</body>
+</html>
